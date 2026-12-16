@@ -87,6 +87,23 @@
 
     // ----
 
+    describe('with a zero minimum', function() {
+      beforeEach(function() {
+        NProgress.configure({ minimum: 0, trickle: false, speed: 0 });
+        NProgress.start();
+      });
+
+      it('increments from zero', function() {
+        NProgress.inc(0.25);
+        assert.equal(NProgress.status, 0.25);
+      });
+
+      it('finishes even before the first increment', function() {
+        NProgress.done();
+        assert.isFalse(NProgress.isStarted());
+      });
+    });
+
     describe('.done()', function() {
       it('must not render without start', function(done) {
         NProgress.done();
