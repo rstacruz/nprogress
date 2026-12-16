@@ -118,11 +118,11 @@
    *
    */
   NProgress.start = function() {
-    if (!NProgress.status) NProgress.set(0);
+    if (!NProgress.isStarted()) NProgress.set(0);
 
     var work = function() {
       setTimeout(function() {
-        if (!NProgress.status) return;
+        if (!NProgress.isStarted()) return;
         NProgress.trickle();
         work();
       }, Settings.trickleSpeed);
@@ -146,7 +146,7 @@
    */
 
   NProgress.done = function(force) {
-    if (!force && !NProgress.status) return this;
+    if (!force && !NProgress.isStarted()) return this;
 
     return NProgress.inc(0.3 + 0.5 * Math.random()).set(1);
   };
@@ -158,7 +158,7 @@
   NProgress.inc = function(amount) {
     var n = NProgress.status;
 
-    if (!n) {
+    if (!NProgress.isStarted()) {
       return NProgress.start();
     } else if(n > 1) {
       return;
